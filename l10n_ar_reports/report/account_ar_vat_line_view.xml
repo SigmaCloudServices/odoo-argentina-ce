@@ -36,6 +36,7 @@
         <field name="model">account.ar.vat.line</field>
         <field name="arch" type="xml">
             <list editable="bottom">
+                <field name="company_currency_id" column_invisible="True" />
                 <field name="date" />
                 <field name="move_id" />
                 <field name="partner_id" />
