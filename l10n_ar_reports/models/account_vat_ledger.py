@@ -12,7 +12,7 @@ from odoo.exceptions import ValidationError
 class AccountVatLedger(models.Model):
     _name = "account.vat.ledger"
     _description = "Account VAT Ledger"
-    _inherit = ["mail.thread"]
+    _inherit = ["mail.thread", 'mail.activity.mixin']
     _order = "date_from desc"
 
     company_id = fields.Many2one(
@@ -20,7 +20,6 @@ class AccountVatLedger(models.Model):
         string="Company",
         required=True,
         readonly=True,
-        states={"draft": [("readonly", False)]},
         default=lambda self: self.env["res.company"]._company_default_get("account.vat.ledger"),
     )
     type = fields.Selection([("sale", "Sale"), ("purchase", "Purchase")], required=True)
@@ -28,13 +27,11 @@ class AccountVatLedger(models.Model):
         string="Start Date",
         required=True,
         readonly=True,
-        states={"draft": [("readonly", False)]},
     )
     date_to = fields.Date(
         string="End Date",
         required=True,
         readonly=True,
-        states={"draft": [("readonly", False)]},
     )
     journal_ids = fields.Many2many(
         "account.journal",
@@ -44,20 +41,16 @@ class AccountVatLedger(models.Model):
         string="Journals",
         required=True,
         readonly=True,
-        states={"draft": [("readonly", False)]},
     )
     first_page = fields.Integer(
         required=True,
         readonly=True,
-        states={"draft": [("readonly", False)]},
     )
     last_page = fields.Integer(
         readonly=True,
-        states={"draft": [("readonly", False)]},
     )
     presented_ledger = fields.Binary(
         readonly=True,
-        states={"draft": [("readonly", False)]},
     )
     presented_ledger_name = fields.Char()
     state = fields.Selection(
